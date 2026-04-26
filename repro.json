@@ -1,0 +1,24 @@
+{
+  "ghsaId": "GHSA-f776-w9v2-7vfj",
+  "vulnClass": "xss",
+  "language": "java",
+  "tier": "observational",
+  "setup": [],
+  "command": "bash scripts/repro.sh",
+  "timeoutSeconds": 30,
+  "vulnerable": {
+    "expectedExitCode": 0,
+    "expectedMarker": "REPRO_VULN_CONFIRMED"
+  },
+  "fixed": {
+    "expectedExitCode": 0,
+    "expectedMarker": "REPRO_VULN_NOT_REPRODUCED"
+  },
+  "notes": "GHSA-f776-w9v2-7vfj is a stored XSS in ChangeRequestSheet.xml where $doc.title (the user-controlled change request title) is rendered directly into an HTML <label> element without output escaping. The fix (commit 7565e72) wraps the title with $services.rendering.escape() or $escapetool.xml(). This observational reproduction fingerprints the vulnerable pattern by checking whether the sr-only label for edit-title-input contains a raw $doc.title reference vs an escaped one.",
+  "observational": {
+    "filePatterns": [
+      "application-changerequest-ui/src/main/resources/ChangeRequest/Code/ChangeRequestSheet.xml"
+    ],
+    "expectedFingerprint": "$doc.title"
+  }
+}
