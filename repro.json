@@ -1,0 +1,24 @@
+{
+  "ghsaId": "GHSA-f776-w9v2-7vfj",
+  "vulnClass": "xss",
+  "language": "recon",
+  "tier": "observational",
+  "setup": [],
+  "command": "bash scripts/repro.sh",
+  "timeoutSeconds": 30,
+  "vulnerable": {
+    "expectedExitCode": 0,
+    "expectedMarker": "REPRO_VULN_CONFIRMED"
+  },
+  "fixed": {
+    "expectedExitCode": 0,
+    "expectedMarker": "REPRO_VULN_NOT_REPRODUCED"
+  },
+  "observational": {
+    "filePatterns": [
+      "application-changerequest-ui/src/main/resources/ChangeRequest/Code/ChangeRequestSheet.xml"
+    ],
+    "expectedFingerprint": "$doc.title"
+  },
+  "notes": "GHSA-f776-w9v2-7vfj: In ChangeRequestSheet.xml, the change request title ($doc.title) is rendered unescaped inside a {{html clean=\"false\"}} block on the label element for edit-title-input. An attacker can create a change request with a title containing <script> tags, achieving stored XSS. The fix (commit 7565e72) wraps the title with $services.rendering.escape($doc.title, 'xwiki/2.1')."
+}
